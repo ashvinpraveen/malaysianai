@@ -68,6 +68,16 @@ test('Hong Bing profile links his personal site without outdated project details
 	await expect(card.getByRole('heading', { name: 'Hong Bing' })).toBeVisible();
 });
 
+test('Brendan profile connects AISEA and Barkive with their logos', async ({ page }) => {
+	await page.goto('/residents/brendan-beh');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Brendan Beh');
+	const organisations = page.locator('.profile-organisations');
+	await expect(organisations.getByRole('link', { name: 'AISEA', exact: true })).toHaveAttribute('href', 'https://www.aisea.builders/en');
+	await expect(organisations.getByRole('link', { name: 'Barkive', exact: true })).toHaveAttribute('href', 'https://trybarkive.com/');
+	expect(await organisations.locator('img').evaluateAll((images: HTMLImageElement[]) => images.length === 2 && images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
+	await expect(page.locator('.profile-links').getByRole('link', { name: /AISEA builder profile/ })).toHaveAttribute('href', 'https://www.aisea.builders/en/builders/eigenfunction');
+});
+
 test('residents page links every resident to their profile', async ({ page }) => {
 	await page.goto('/residents');
 	await expect(page.locator('.person')).toHaveCount(profiles.length);

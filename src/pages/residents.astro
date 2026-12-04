@@ -16,7 +16,7 @@ const people = [...profiles].sort((a, b) => Number(Boolean(b.pinned)) - Number(B
 					<span class="person-portraits">
 						{profile.portraits.map(portrait => (
 							<>
-								<img class:list={{ 'has-light-version': portrait.lightSrc }} src={portrait.src} width={portrait.width} height={portrait.height} alt="" loading="lazy" decoding="async" />
+								<img class:list={{ 'has-light-version': portrait.lightSrc, 'is-photo': portrait.photo }} src={portrait.src} width={portrait.width} height={portrait.height} alt="" loading="lazy" decoding="async" />
 								{portrait.lightSrc && (
 									<img class="person-portrait-light" src={portrait.lightSrc} width={portrait.width} height={portrait.height} alt="" loading="lazy" decoding="async" />
 								)}
@@ -73,6 +73,7 @@ const people = [...profiles].sort((a, b) => Number(Boolean(b.pinned)) - Number(B
 	/* Shown at 1x so the pixels stay whole; a pair may shrink on the narrowest screens. */
 	.person-portraits { display: flex; justify-content: center; gap: 0.5rem; max-width: 100%; margin-bottom: 1rem; }
 	.person-portraits img { display: block; min-width: 0; max-width: 100%; height: auto; image-rendering: pixelated; }
+	.person-portraits .is-photo { image-rendering: auto; border-radius: 0.5rem; }
 	.person-portraits .person-portrait-light { display: none; }
 	:global(html[data-theme='light']) .person-portraits .has-light-version { display: none; }
 	:global(html[data-theme='light']) .person-portraits .person-portrait-light { display: block; }

@@ -7,6 +7,7 @@ export type Portrait = {
 	lightSrc?: string;
 	width: number;
 	height: number;
+	photo?: boolean;
 };
 
 export type Profile = {
@@ -27,6 +28,7 @@ export type Profile = {
 	/** The first work link becomes the page's main button. */
 	workLinks: ProfileLink[];
 	profileLinks: ProfileLink[];
+	organisations?: { name: string; href: string; logo: string }[];
 	/** Accent per theme, taken from the person's own site where they have one. */
 	accent: { dark: string; light: string };
 	/** Listed before everyone else on the residents page, which is otherwise alphabetical. */
@@ -88,6 +90,7 @@ export const profiles: Profile[] = [
 			{ label: 'Embodied simulations', href: 'https://github.com/arterialist/active-inference' },
 		],
 		profileLinks: [
+			{ label: 'AISEA builder profile', href: 'https://www.aisea.builders/en/builders/arterialist' },
 			{ label: 'Personal site', href: 'https://arteriali.st/' },
 			{ label: 'GitHub', href: 'https://github.com/arterialist' },
 			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/arterialist/' },
@@ -116,6 +119,7 @@ export const profiles: Profile[] = [
 		],
 		workLinks: [{ label: 'A47 Media website', href: 'https://a47media.com/' }],
 		profileLinks: [
+			{ label: 'AISEA builder profile', href: 'https://www.aisea.builders/en/builders/andreteow' },
 			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/andreteow/' },
 			{ label: 'Instagram', href: 'https://www.instagram.com/andreteow01' },
 			{ label: 'X', href: 'https://x.com/andreteow' },
@@ -195,6 +199,7 @@ export const profiles: Profile[] = [
 		],
 		workLinks: [{ label: 'Cleve website', href: 'https://www.cleve.ai/' }],
 		profileLinks: [
+			{ label: 'AISEA builder profile', href: 'https://www.aisea.builders/en/builders/ashvinpraveen' },
 			{ label: 'Personal site', href: 'https://ashvinpraveen.com/' },
 			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/ashvinpraveen' },
 			{ label: 'Instagram', href: 'https://www.instagram.com/ashvinpraveen' },
@@ -223,6 +228,7 @@ export const profiles: Profile[] = [
 			{ label: 'getdesign', href: 'https://www.getdesign.app/' },
 		],
 		profileLinks: [
+			{ label: 'AISEA builder profile', href: 'https://www.aisea.builders/en/builders/mohtasham' },
 			{ label: 'Personal site', href: 'https://www.mohtasham.dev/' },
 			{ label: 'GitHub', href: 'https://github.com/MohtashamMurshid' },
 			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/mohtashammurshid/' },
@@ -273,6 +279,7 @@ export const profiles: Profile[] = [
 			{ label: 'Lostopedia', href: 'https://lostopedia.com/' },
 		],
 		profileLinks: [
+			{ label: 'AISEA builder profile', href: 'https://www.aisea.builders/en/builders/shi_weii' },
 			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/shi-wei-leong' },
 			{ label: 'GitHub', href: 'https://github.com/S-W-Leong' },
 		],
@@ -300,6 +307,7 @@ export const profiles: Profile[] = [
 			{ label: 'HostPilot', href: 'https://www.hostpilot.my/' },
 		],
 		profileLinks: [
+			{ label: 'AISEA builder profile', href: 'https://www.aisea.builders/en/builders/gabrielyong' },
 			{ label: 'GitHub', href: 'https://github.com/gabr1234iel' },
 			{ label: 'Instagram', href: 'https://www.instagram.com/gabrielyong.ai' },
 			{ label: 'X', href: 'https://x.com/jalldoes' },
@@ -362,6 +370,7 @@ export const profiles: Profile[] = [
 			{ label: 'Klovr', href: 'https://klovr.co/' },
 		],
 		profileLinks: [
+			{ label: 'AISEA builder profile', href: 'https://www.aisea.builders/en/builders/mmtmr' },
 			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/mmtmr' },
 			{ label: 'GitHub', href: 'https://github.com/mmtmr' },
 			{ label: 'X', href: 'https://x.com/maxinel_ai' },
@@ -393,9 +402,83 @@ export const profiles: Profile[] = [
 			{ label: 'Fovea', href: 'https://www.fovea.space/' },
 		],
 		profileLinks: [
+			{ label: 'AISEA builder profile', href: 'https://www.aisea.builders/en/builders/nathanhor' },
 			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/nathan-hor' },
 			{ label: 'Fovea', href: 'https://www.fovea.space/' },
 		],
 		accent: { dark: '#5fd0b8', light: '#0f766e' },
 	},
+	{
+		"slug": "brendan-beh",
+		"name": "Brendan Beh",
+		"firstName": "Brendan",
+		"role": "Co-founder of AISEA and builder of Barkive",
+		"building": "AISEA and Barkive",
+		"summary": "Brendan Beh co-founded AISEA and is building Barkive, software that helps property developers work with construction cost data.",
+		"portraits": [
+			{
+				"name": "Brendan Beh",
+				"src": "/images/residents/brendan-beh.png",
+				"width": 120,
+				"height": 152,
+				"photo": true
+			}
+		],
+		"about": [
+			"I'm Brendan, a co-founder of AISEA. I help locally led builder communities work together across Southeast Asia, and I work with companies to turn operational problems into useful AI systems.",
+			"I started in physics at Cambridge, then worked in emerging technology research, venture building and startup ecosystems. These days, I build products, work with customers and help other builders ship.",
+			"At AISEA Enterprise, I lead customer discovery, scoping and commercial direction. Our team built a construction-cost workflow that turns inconsistent spreadsheets into checked data for review and analysis. Barkive grows from that work.",
+			"I also serve as a Codex Ambassador and run practical workshops where people bring a real task, build a workflow and check the result."
+		],
+		"work": [
+			"*AISEA* is an operating network of locally led AI builder communities. We run hands-on build programmes and maintain shared infrastructure for builders, projects, communities and partners.",
+			"*Barkive* helps property developers understand construction costs while a design can still change. We turn past bills of quantities into checked cost data, so teams can compare prices, trace changes and review the items that need a person to decide.",
+			"We are building towards pricing design options from those accepted records. Drawing and model uploads are in development."
+		],
+		"workLinks": [
+			{
+				"label": "AISEA website",
+				"href": "https://www.aisea.builders/en"
+			},
+			{
+				"label": "Barkive website",
+				"href": "https://trybarkive.com/"
+			}
+		],
+		"profileLinks": [
+			{
+				"label": "AISEA builder profile",
+				"href": "https://www.aisea.builders/en/builders/eigenfunction"
+			},
+			{
+				"label": "GitHub",
+				"href": "https://github.com/EigenFunction271"
+			},
+			{
+				"label": "Personal site",
+				"href": "https://brendan-beh.com/"
+			},
+			{
+				"label": "LinkedIn",
+				"href": "https://www.linkedin.com/in/brendan-beh/"
+			}
+		],
+		"organisations": [
+			{
+				"name": "AISEA",
+				"href": "https://www.aisea.builders/en",
+				"logo": "/images/companies/aisea.png"
+			},
+			{
+				"name": "Barkive",
+				"href": "https://trybarkive.com/",
+				"logo": "/images/companies/barkive.svg"
+			}
+		],
+		"accent": {
+			"dark": "#f2a775",
+			"light": "#9b431f"
+		}
+	},
+
 ];

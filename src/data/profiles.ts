@@ -7,7 +7,6 @@ export type Portrait = {
 	lightSrc?: string;
 	width: number;
 	height: number;
-	photo?: boolean;
 };
 
 export type Profile = {
@@ -418,10 +417,9 @@ export const profiles: Profile[] = [
 		"portraits": [
 			{
 				"name": "Brendan Beh",
-				"src": "/images/residents/brendan-beh.png",
+				"src": "/images/residents/brendan-beh-pixel.png",
 				"width": 120,
-				"height": 152,
-				"photo": true
+				"height": 120
 			}
 		],
 		"about": [

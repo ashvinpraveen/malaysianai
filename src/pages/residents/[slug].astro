@@ -56,11 +56,11 @@ const structuredData = {
 					{profile.portraits.map(portrait => (
 						<>
 							<img
-								class:list={['profile-portrait', { 'has-light-version': portrait.lightSrc, 'is-photo': portrait.photo }]}
+								class:list={['profile-portrait', { 'has-light-version': portrait.lightSrc }]}
 								src={portrait.src}
 								width={portrait.width * portraitScale}
 								height={portrait.height * portraitScale}
-								alt={`${portrait.photo ? 'Portrait' : 'Pixel-art portrait'} of ${portrait.name}`}
+								alt={`Pixel-art portrait of ${portrait.name}`}
 								decoding="async"
 							/>
 							{portrait.lightSrc && (
@@ -219,7 +219,6 @@ const structuredData = {
 
 	.profile-role { max-width: 28rem; margin-top: 0.75rem; color: var(--text-soft, var(--page-text)); }
 
-	.profile-portrait.is-photo { image-rendering: auto; border-radius: 0.75rem; }
 	.profile-organisations { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
 	.profile-organisations a { display: flex; align-items: center; gap: 0.65rem; padding: 0.65rem 1rem; border: 1px solid var(--page-border); border-radius: 0.75rem; color: var(--page-text); text-decoration: none; }
 	.profile-organisations img { object-fit: contain; }

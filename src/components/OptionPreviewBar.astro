@@ -1,0 +1,134 @@
+---
+interface Props {
+	current: 'index' | 'option-1' | 'option-2' | 'option-3' | 'option-4';
+}
+
+const { current } = Astro.props;
+
+const options = [
+	{ id: 'index', label: 'All options', href: '/2026-options' },
+	{ id: 'option-1', label: '1. Home quilt', href: '/2026-options/homepage-quilt#year-in-2026' },
+	{ id: 'option-2', label: '2. Home graphics', href: '/2026-options/homepage-graphics#year-in-2026' },
+	{ id: 'option-3', label: '3. About page', href: '/2026-options/about-2026#year-in-2026' },
+	{ id: 'option-4', label: '4. /2026 page', href: '/2026-options/year-page' },
+] as const;
+---
+
+<aside class="preview-dock" aria-label="2026 layout option switcher">
+	<nav class="preview-dock-links" aria-label="Preview options">
+		{options.map(option => (
+			<a
+				href={option.href}
+				aria-current={current === option.id ? 'page' : undefined}
+				data-astro-reload
+			>
+				{option.label}
+			</a>
+		))}
+	</nav>
+
+	<div class="preview-dock-divider" aria-hidden="true"></div>
+
+	<div class="preview-dock-theme" role="radiogroup" aria-label="Preview theme">
+		<button type="button" role="radio" data-theme-option="light" aria-label="Light theme" aria-checked="false">
+			Light
+		</button>
+		<button type="button" role="radio" data-theme-option="dark" aria-label="Dark theme" aria-checked="false">
+			Dark
+		</button>
+	</div>
+</aside>
+
+<style>
+	.preview-dock {
+		position: fixed;
+		z-index: 90;
+		right: 1rem;
+		bottom: 1rem;
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		max-width: calc(100vw - 1.5rem);
+		padding: 0.35rem 0.45rem;
+		border: 1px solid var(--hairline);
+		border-radius: 0.65rem;
+		color: var(--text-heading);
+		background: color-mix(in srgb, var(--card-raised) 92%, transparent);
+		box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+	}
+
+	.preview-dock-links {
+		display: flex;
+		align-items: center;
+		gap: 0.2rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.preview-dock-links::-webkit-scrollbar {
+		display: none;
+	}
+
+	.preview-dock-links a,
+	.preview-dock-theme button {
+		padding: 0.38rem 0.65rem;
+		border: 0;
+		border-radius: 0.4rem;
+		color: var(--text-muted);
+		background: transparent;
+		font: 400 0.78rem / 1.2 var(--font-body);
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: color 150ms ease, background 150ms ease;
+	}
+
+	.preview-dock-links a:hover,
+	.preview-dock-theme button:hover {
+		color: var(--text-heading);
+	}
+
+	.preview-dock-links a[aria-current='page'],
+	.preview-dock-theme button[aria-checked='true'] {
+		color: var(--button-text);
+		background: var(--button-background);
+	}
+
+	.preview-dock-divider {
+		flex: none;
+		width: 1px;
+		height: 1.2rem;
+		background: var(--hairline-soft);
+	}
+
+	.preview-dock-theme {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.15rem;
+	}
+
+	.preview-dock a:focus-visible,
+	.preview-dock button:focus-visible {
+		outline: 2px solid var(--focus-color);
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 960px) {
+		.preview-dock {
+			right: auto;
+			left: 50%;
+			bottom: 4rem;
+			padding: 0.3rem;
+			transform: translateX(-50%);
+		}
+
+		.preview-dock-links a,
+		.preview-dock-theme button {
+			padding: 0.35rem 0.5rem;
+			font-size: 0.72rem;
+		}
+	}
+</style>

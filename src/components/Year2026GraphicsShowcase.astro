@@ -1,0 +1,396 @@
+---
+import { Image } from 'astro:assets';
+import mosaicGraphic from '../assets/year-2026/mosaic-2026.jpg';
+import timelineGraphic from '../assets/year-2026/timeline-2026.jpg';
+import { YEAR_2026_INTRO, YEAR_2026_TITLE, year2026Stats } from '../data/year2026';
+
+interface Props {
+	id?: string;
+}
+
+const { id = 'year-in-2026' } = Astro.props;
+---
+
+<section class="year-graphics-section light-nav-zone" id={id} aria-labelledby={`${id}-title`} data-year-graphics>
+	<div class="year-graphics-shell">
+		<header class="year-graphics-header">
+			<div class="year-graphics-copy">
+				<h2 id={`${id}-title`}>{YEAR_2026_TITLE}</h2>
+				<p>{YEAR_2026_INTRO}</p>
+			</div>
+
+			<div class="graphics-switcher" role="tablist" aria-label="2026 graphic view">
+				<button type="button" role="tab" aria-selected="true" data-graphic-tab="mosaic">
+					Year in numbers
+				</button>
+				<button type="button" role="tab" aria-selected="false" tabindex="-1" data-graphic-tab="timeline">
+					2026 timeline
+				</button>
+				<button type="button" role="tab" aria-selected="false" tabindex="-1" data-graphic-tab="both">
+					Show both
+				</button>
+			</div>
+		</header>
+
+		<div class="graphics-stage" data-graphic-stage="mosaic">
+			<figure class="graphic-panel" data-graphic-panel="mosaic">
+				<Image
+					src={mosaicGraphic}
+					alt="Malaysian AI in 2026 visual tile mosaic showing national record, 3,500+ registered for AI Malaysia Takeover, 50+ events, 312 apps built, and 250K+ views alongside event photography"
+					widths={[640, 1024]}
+					sizes="(max-width: 1200px) calc(100vw - 2.5rem), 1024px"
+					format="webp"
+					quality={94}
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+
+			<figure class="graphic-panel" data-graphic-panel="timeline" hidden>
+				<Image
+					src={timelineGraphic}
+					alt="Malaysian AI in 2026 visual timeline from 26 February AMA with Khailee Ng through 17 November PIVOT 2026: Build with AI, plus weekly Thursday Show & Tell"
+					widths={[640, 1024]}
+					sizes="(max-width: 1200px) calc(100vw - 2.5rem), 1024px"
+					format="webp"
+					quality={94}
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+		</div>
+
+		<ul class="year-ledger" aria-label="Full 2026 numbers">
+			{year2026Stats.map(stat => (
+				<li class:list={['ledger-item', { 'is-wide': stat.id === 'record' }]}>
+					{stat.href ? (
+						<a
+							class="ledger-inner is-link"
+							href={stat.href}
+							target={stat.external ? '_blank' : undefined}
+							rel={stat.external ? 'noopener' : undefined}
+						>
+							<span class="ledger-top">
+								<strong class="ledger-figure">{stat.figure}</strong>
+								<span class="ledger-link-hint" aria-hidden="true">↗</span>
+							</span>
+							<span class="ledger-detail">
+								{stat.id === 'record'
+									? `${stat.label}, ${stat.detail}`
+									: stat.id === 'apps'
+										? `${stat.label}: ${stat.detail}`
+										: stat.id === 'demos' || stat.id === 'podcast' || stat.id === 'views'
+											? `${stat.label} ${stat.detail}`
+											: `${stat.label}, ${stat.detail}`}
+							</span>
+						</a>
+					) : (
+						<div class="ledger-inner">
+							<span class="ledger-top">
+								<strong class="ledger-figure">{stat.figure}</strong>
+							</span>
+							<span class="ledger-detail">{stat.label}: {stat.detail}</span>
+						</div>
+					)}
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<script>
+	let graphicsController: AbortController | undefined;
+
+	function prepareYearGraphics() {
+		graphicsController?.abort();
+		const controller = new AbortController();
+		graphicsController = controller;
+
+		document.querySelectorAll<HTMLElement>('[data-year-graphics]').forEach(section => {
+			const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-graphic-tab]'));
+			const stage = section.querySelector<HTMLElement>('[data-graphic-stage]');
+			const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-graphic-panel]'));
+			if (!tabs.length || !stage || !panels.length) return;
+
+			const selectMode = (mode: string) => {
+				stage.dataset.graphicStage = mode;
+				tabs.forEach(tab => {
+					const active = tab.dataset.graphicTab === mode;
+					tab.setAttribute('aria-selected', active ? 'true' : 'false');
+					tab.tabIndex = active ? 0 : -1;
+				});
+				panels.forEach(panel => {
+					const panelName = panel.dataset.graphicPanel;
+					panel.hidden = mode !== 'both' && panelName !== mode;
+				});
+			};
+
+			tabs.forEach((tab, index) => {
+				tab.addEventListener('click', () => {
+					if (tab.dataset.graphicTab) selectMode(tab.dataset.graphicTab);
+				}, { signal: controller.signal });
+
+				tab.addEventListener('keydown', event => {
+					if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+					event.preventDefault();
+					const nextIndex = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+					const nextTab = tabs[nextIndex];
+					if (nextTab?.dataset.graphicTab) {
+						selectMode(nextTab.dataset.graphicTab);
+						nextTab.focus();
+					}
+				}, { signal: controller.signal });
+			});
+		});
+	}
+
+	document.addEventListener('astro:page-load', prepareYearGraphics);
+	document.addEventListener('astro:before-swap', () => graphicsController?.abort());
+</script>
+
+<style>
+	.year-graphics-section {
+		padding: var(--section-space) clamp(1.25rem, 4vw, 4rem) var(--section-space-half);
+		color: var(--text-heading);
+		background: var(--page-background);
+	}
+
+	.year-graphics-shell {
+		width: min(76rem, 100%);
+		margin: 0 auto;
+	}
+
+	.year-graphics-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem 2.5rem;
+		margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+	}
+
+	.year-graphics-copy {
+		display: grid;
+		gap: 0.85rem;
+		max-width: 40rem;
+	}
+
+	.year-graphics-copy h2 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(2.25rem, 3.8vw, 3.55rem);
+		font-weight: 400;
+		letter-spacing: -0.035em;
+		line-height: 0.94;
+	}
+
+	.year-graphics-copy p {
+		margin: 0;
+		color: var(--text-soft);
+		font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+		line-height: var(--leading-body);
+	}
+
+	.graphics-switcher {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.25rem;
+		border: 1px solid var(--hairline-soft);
+		border-radius: 0.55rem;
+		background: var(--card-raised);
+	}
+
+	.graphics-switcher button {
+		padding: 0.45rem 0.85rem;
+		border: 0;
+		border-radius: 0.35rem;
+		color: var(--text-muted);
+		background: transparent;
+		font: 400 var(--text-sm) / 1.2 var(--font-body);
+		white-space: nowrap;
+		cursor: pointer;
+		transition: color 160ms ease, background 160ms ease;
+	}
+
+	.graphics-switcher button:hover {
+		color: var(--text-heading);
+	}
+
+	.graphics-switcher button[aria-selected='true'] {
+		color: var(--button-text);
+		background: var(--button-background);
+	}
+
+	.graphics-switcher button:focus-visible {
+		outline: 2px solid var(--focus-color);
+		outline-offset: 2px;
+	}
+
+	.graphics-stage {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.graphic-panel {
+		margin: 0;
+		overflow: hidden;
+		border: 1px solid var(--hairline-soft);
+		border-radius: var(--radius-media);
+		background: #f4efe6;
+	}
+
+	.graphic-panel[hidden] {
+		display: none;
+	}
+
+	.graphic-panel :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.year-ledger {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: 2.25rem;
+		row-gap: 0;
+		margin: clamp(2rem, 3.5vw, 2.75rem) 0 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--hairline-soft);
+	}
+
+	.ledger-item {
+		border-bottom: 1px solid var(--hairline-soft);
+	}
+
+	.ledger-item.is-wide {
+		grid-column: 1 / -1;
+	}
+
+	.ledger-inner {
+		display: grid;
+		align-content: start;
+		gap: 0.45rem;
+		height: 100%;
+		padding: 1.35rem 0;
+		color: inherit;
+		text-decoration: none;
+		transition: color 160ms ease;
+	}
+
+	.ledger-top {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.ledger-item.is-wide .ledger-inner {
+		grid-template-columns: minmax(16rem, auto) minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0.5rem 2.25rem;
+	}
+
+	.ledger-item.is-wide .ledger-top {
+		justify-content: flex-start;
+		gap: 0.6rem;
+	}
+
+	.ledger-figure {
+		color: var(--text-heading);
+		font-family: var(--font-display);
+		font-size: clamp(1.85rem, 2.6vw, 2.5rem);
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.035em;
+		line-height: 1;
+	}
+
+	.ledger-item.is-wide .ledger-figure {
+		font-size: clamp(1.55rem, 2.1vw, 2rem);
+	}
+
+	.ledger-detail {
+		color: var(--text-soft);
+		font-size: var(--text-sm);
+		line-height: 1.5;
+		max-width: 34ch;
+	}
+
+	.ledger-item.is-wide .ledger-detail {
+		max-width: none;
+	}
+
+	.ledger-link-hint {
+		flex: none;
+		color: var(--text-muted);
+		font-size: 0.85rem;
+		line-height: 1;
+		transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;
+	}
+
+	a.ledger-inner:hover .ledger-figure,
+	a.ledger-inner:focus-visible .ledger-figure {
+		color: var(--text-accent);
+	}
+
+	a.ledger-inner:hover .ledger-link-hint,
+	a.ledger-inner:focus-visible .ledger-link-hint {
+		color: var(--text-heading);
+		transform: translate(2px, -2px);
+	}
+
+	a.ledger-inner:focus-visible {
+		outline: 2px solid var(--focus-color);
+		outline-offset: 2px;
+		border-radius: 0.3rem;
+	}
+
+	@media (max-width: 860px) {
+		.year-ledger {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.ledger-item.is-wide .ledger-inner {
+			grid-template-columns: 1fr;
+			gap: 0.4rem;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.year-graphics-section {
+			padding: 4.5rem 1.25rem 3rem;
+		}
+
+		.year-graphics-copy h2 {
+			font-size: clamp(2.15rem, 9.5vw, 3rem);
+		}
+
+		.graphics-switcher {
+			width: 100%;
+		}
+
+		.graphics-switcher button {
+			flex: 1;
+			padding: 0.45rem 0.5rem;
+			font-size: 0.8rem;
+		}
+
+		.year-ledger {
+			grid-template-columns: 1fr;
+		}
+
+		.ledger-inner {
+			padding: 1.1rem 1.75rem 1.1rem 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.graphics-switcher button,
+		.ledger-inner,
+		.ledger-link-hint {
+			transition: none;
+		}
+	}
+</style>

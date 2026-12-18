@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HeroSection from '../../components/HeroSection.astro';
+import MissionSection from '../../components/MissionSection.astro';
+import EventsSection from '../../components/EventsSection.astro';
+import Year2026Quilt from '../../components/Year2026Quilt.astro';
+import ResidencySection from '../../components/ResidencySection.astro';
+import CommunitySection from '../../components/CommunitySection.astro';
+import VoicesSection from '../../components/VoicesSection.astro';
+import LatestEpisodes from '../../components/LatestEpisodes.astro';
+import AboutHostSection from '../../components/AboutHostSection.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import OptionPreviewBar from '../../components/OptionPreviewBar.astro';
+import { homepageFaqs } from '../../data/faq';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+---
+
+<Layout
+	title={`Option 1: Homepage Quilt | ${SITE_TITLE}`}
+	description={SITE_DESCRIPTION}
+	immersive
+	noindex
+>
+	<HeroSection />
+	<MissionSection />
+	<EventsSection />
+	<Year2026Quilt id="year-in-2026" variant="homepage" />
+	<ResidencySection />
+	<CommunitySection />
+	<VoicesSection />
+	<LatestEpisodes />
+	<AboutHostSection />
+	<FaqSection items={homepageFaqs} />
+	<OptionPreviewBar current="option-1" />
+</Layout>

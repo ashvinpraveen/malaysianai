@@ -1,0 +1,226 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Year2026Quilt from '../../components/Year2026Quilt.astro';
+import Year2026TimelineBand from '../../components/Year2026TimelineBand.astro';
+import OptionPreviewBar from '../../components/OptionPreviewBar.astro';
+import { AIMTO_URL, LUMA_URL, SITE_TITLE } from '../../consts';
+import { YEAR_2026_INTRO, YEAR_2026_TITLE } from '../../data/year2026';
+
+const exploreLinks = [
+	{
+		title: 'Largest AI Learn-A-Thon',
+		description: 'The story behind setting a Malaysia Book of Records milestone with Ludic Asia and 500 Global.',
+		href: '/blog/largest-ai-learnathon',
+		action: 'Read the story',
+	},
+	{
+		title: 'Weekly Show & Tell',
+		description: 'Recaps, speaker notes, and live demos from 70+ builders every Thursday in Kuala Lumpur.',
+		href: '/show-and-tell',
+		action: 'Browse recaps',
+	},
+	{
+		title: 'Malaysian AI Podcast',
+		description: 'Ten episodes with nine founders, engineers, and builders shaping AI in Malaysia.',
+		href: '/podcast',
+		action: 'Listen to episodes',
+	},
+	{
+		title: 'AI Malaysia Takeover 2026',
+		description: 'Over 3,500 registrations across two days of learning, demos, and building on 11–12 August.',
+		href: AIMTO_URL,
+		action: 'Visit aimto.my',
+		external: true,
+	},
+];
+---
+
+<Layout
+	title={`${YEAR_2026_TITLE} | ${SITE_TITLE}`}
+	description={YEAR_2026_INTRO}
+	noindex
+>
+	<article class="year-page">
+		<header class="year-masthead">
+			<div class="year-masthead-inner">
+				<h1>{YEAR_2026_TITLE}</h1>
+				<div class="year-masthead-side">
+					<p>{YEAR_2026_INTRO}</p>
+					<a class="site-button" href={LUMA_URL}>Join upcoming events</a>
+				</div>
+			</div>
+		</header>
+
+		<div class="year-quilt-wrap">
+			<Year2026Quilt id="year-in-2026" variant="homepage" showHeader={false} />
+		</div>
+
+		<section class="year-timeline-section" aria-labelledby="timeline-heading">
+			<div class="year-section-inner">
+				<h2 id="timeline-heading">Across the year</h2>
+				<Year2026TimelineBand title="" showIndex={true} />
+			</div>
+		</section>
+
+		<section class="year-explore-section" aria-labelledby="explore-heading">
+			<div class="year-section-inner">
+				<h2 id="explore-heading">Stories, demos and episodes</h2>
+				<ul class="explore-grid">
+					{exploreLinks.map(item => (
+						<li>
+							<a
+								class="explore-link"
+								href={item.href}
+								target={item.external ? '_blank' : undefined}
+								rel={item.external ? 'noopener' : undefined}
+							>
+								<h3>{item.title}</h3>
+								<p>{item.description}</p>
+								<span class="explore-action">{item.action} <span aria-hidden="true">↗</span></span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	</article>
+
+	<OptionPreviewBar current="option-4" />
+</Layout>
+
+<style>
+	.year-page {
+		color: var(--text-heading);
+		background: var(--page-background);
+		padding-bottom: 5rem;
+	}
+
+	.year-masthead {
+		padding: clamp(2.5rem, 5.5vw, 4.75rem) clamp(1.25rem, 4vw, 4rem) clamp(1.75rem, 3.5vw, 2.75rem);
+	}
+
+	.year-masthead-inner,
+	.year-section-inner {
+		width: min(82rem, 100%);
+		margin: 0 auto;
+	}
+
+	.year-masthead-inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: 1.5rem clamp(2rem, 5vw, 5rem);
+		align-items: end;
+	}
+
+	.year-masthead h1 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(2.85rem, 5.6vw, 4.9rem);
+		font-weight: 400;
+		letter-spacing: -0.04em;
+		line-height: 0.92;
+		text-wrap: balance;
+	}
+
+	.year-masthead-side {
+		display: grid;
+		justify-items: start;
+		gap: 1.35rem;
+	}
+
+	.year-masthead-side p {
+		max-width: 36rem;
+		margin: 0;
+		color: var(--text-soft);
+		font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+		line-height: var(--leading-body);
+	}
+
+	.year-quilt-wrap :global(.year-quilt-section.is-homepage) {
+		padding-top: 0;
+		padding-bottom: clamp(3rem, 6vw, 4.5rem);
+	}
+
+	.year-timeline-section,
+	.year-explore-section {
+		padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 4rem);
+	}
+
+	.year-timeline-section h2,
+	.year-explore-section h2 {
+		margin: 0 0 clamp(1.4rem, 2.5vw, 2rem);
+		font-family: var(--font-display);
+		font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+		font-weight: 400;
+		letter-spacing: -0.035em;
+		line-height: 1;
+	}
+
+	.explore-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--hairline-soft);
+	}
+
+	.explore-grid li {
+		border-bottom: 1px solid var(--hairline-soft);
+	}
+
+	.explore-link {
+		display: grid;
+		gap: 0.5rem;
+		height: 100%;
+		padding: 1.5rem 2rem 1.5rem 0;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.explore-link h3 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.35rem, 2vw, 1.7rem);
+		font-weight: 400;
+		letter-spacing: -0.025em;
+		line-height: 1.1;
+	}
+
+	.explore-link p {
+		margin: 0;
+		max-width: 34rem;
+		color: var(--text-soft);
+		font-size: var(--text-sm);
+		line-height: var(--leading-body);
+	}
+
+	.explore-action {
+		margin-top: 0.4rem;
+		color: var(--text-accent);
+		font-size: var(--text-sm);
+	}
+
+	.explore-link:hover h3,
+	.explore-link:focus-visible h3 {
+		color: var(--text-accent);
+	}
+
+	.explore-link:focus-visible {
+		outline: 2px solid var(--focus-color);
+		outline-offset: 2px;
+		border-radius: 0.35rem;
+	}
+
+	@media (max-width: 860px) {
+		.year-masthead-inner,
+		.explore-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.explore-link {
+			padding-right: 0;
+		}
+	}
+</style>
